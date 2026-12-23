@@ -1,0 +1,33 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": { "api/render.js": { "includeFiles": "{dist,dist-server}/**" } },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "^xn--910b04kh9csa55oba326qc6amz2c85bb3r\\.com$" }],
+      "destination": "https://www.xn--910b04kh9csa55oba326qc6amz2c85bb3r.com/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/handler?__route=sitemap" },
+    { "source": "/api/render", "destination": "/api/render" },
+    { "source": "/api/:__route*", "destination": "/api/handler?__route=:__route*" },
+    {
+      "source": "/((?!api/|assets/|images/|naran.svg|favicon.svg).*)",
+      "destination": "/api/render?path=/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    },
+    { "source": "/admin/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}
